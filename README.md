@@ -4,16 +4,18 @@ Out-of-tree plugin scaffold for Pelican.
 
 ## What it does
 
-- Declares `sentry/sentry-laravel` as a plugin dependency
-- Adds a tiny `Server-Timing` header so you can compare browser timing with Sentry traces
+- Declares `sentry/sentry-laravel` as a plugin composer package
+- Adds `Server-Timing` headers for request time and bootstrap time so you can compare browser timing with Sentry traces
+- Respects `SENTRY_SAMPLE_RATE` and `SENTRY_TRACES_SAMPLE_RATE` from the host environment, with a 10% fallback
+- Ignores common noisy exceptions and caps breadcrumb volume
 
 ## What still needs to happen in the host app
 
 - Install the plugin into `plugins/sentry-tracing`
-- Run Pelican's plugin composer step so the Sentry package is installed
+- Run `php artisan p:plugin:composer`
 - Set `SENTRY_LARAVEL_DSN`
-- Set `SENTRY_TRACES_SAMPLE_RATE` or `traces_sample_rate` in Sentry config
+- Set `SENTRY_SAMPLE_RATE` and/or `SENTRY_TRACES_SAMPLE_RATE` in the host environment if you want values other than the fallback
 
 ## Caveat
 
-This plugin can handle tracing cleanly, but Sentry exception bootstrap wiring is still owned by the host app's `bootstrap/app.php`.
+This plugin relies on Pelican's plugin composer step to install the Sentry package into the host app and Laravel package discovery to register the config provider.

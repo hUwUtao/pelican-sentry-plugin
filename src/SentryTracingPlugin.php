@@ -5,6 +5,7 @@ namespace PelicanSentryPlugin;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use PelicanSentryPlugin\Http\Middleware\SentryTimingMiddleware;
+use PelicanSentryPlugin\Providers\SentryConfigServiceProvider;
 
 final class SentryTracingPlugin implements Plugin
 {
@@ -15,6 +16,8 @@ final class SentryTracingPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
+        app()->register(SentryConfigServiceProvider::class);
+
         $panel->middleware([
             SentryTimingMiddleware::class,
         ]);
@@ -22,6 +25,6 @@ final class SentryTracingPlugin implements Plugin
 
     public function boot(Panel $panel): void
     {
-        // Sentry is installed via composer_packages and configured via env.
+        // Sentry is installed by Pelican via the plugin composer package list.
     }
 }
