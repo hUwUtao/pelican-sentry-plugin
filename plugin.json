@@ -1,0 +1,23 @@
+{
+    "id": "sentry-tracing",
+    "name": "Sentry Tracing",
+    "author": "Pelican",
+    "version": "1.0.0",
+    "description": "Adds request timing headers and prepares Pelican for Sentry tracing.",
+    "category": "plugin",
+    "namespace": "PelicanSentryPlugin",
+    "class": "SentryTracingPlugin",
+    "panels": [
+        "admin",
+        "app",
+        "server"
+    ],
+    "composer_packages": {
+        "sentry/sentry-laravel": "^4.26"
+    },
+    "meta": {
+        "status": "enabled",
+        "status_message": null,
+        "load_order": 0
+    }
+}
